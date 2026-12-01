@@ -1,0 +1,262 @@
+{
+  "title": "CIT Hostel B — Weekly Mess Menu (sample)",
+  "entries": [
+    {
+      "day": "Mon",
+      "meal": "breakfast",
+      "dishes": [
+        "Ven Pongal",
+        "Medu Vada",
+        "Sambar",
+        "Coconut Chutney"
+      ]
+    },
+    {
+      "day": "Mon",
+      "meal": "lunch",
+      "dishes": [
+        "Steamed Rice",
+        "Sambar",
+        "Beans Poriyal",
+        "Rasam",
+        "Curd"
+      ]
+    },
+    {
+      "day": "Mon",
+      "meal": "snacks",
+      "dishes": [
+        "Chana Sundal",
+        "Tea"
+      ]
+    },
+    {
+      "day": "Mon",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal Tadka",
+        "Mixed Veg Curry"
+      ]
+    },
+    {
+      "day": "Tue",
+      "meal": "breakfast",
+      "dishes": [
+        "Idli",
+        "Sambar",
+        "Tomato Chutney",
+        "Boiled Egg"
+      ]
+    },
+    {
+      "day": "Tue",
+      "meal": "lunch",
+      "dishes": [
+        "Steamed Rice",
+        "Kootu",
+        "Cabbage Poriyal",
+        "Rasam",
+        "Buttermilk"
+      ]
+    },
+    {
+      "day": "Tue",
+      "meal": "snacks",
+      "dishes": [
+        "Bajji",
+        "Coffee"
+      ]
+    },
+    {
+      "day": "Tue",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal",
+        "Aloo Gobi"
+      ]
+    },
+    {
+      "day": "Wed",
+      "meal": "breakfast",
+      "dishes": [
+        "Dosa",
+        "Sambar",
+        "Coconut Chutney"
+      ]
+    },
+    {
+      "day": "Wed",
+      "meal": "lunch",
+      "dishes": [
+        "Veg Biryani",
+        "Raita",
+        "Curd Rice"
+      ]
+    },
+    {
+      "day": "Wed",
+      "meal": "snacks",
+      "dishes": [
+        "Samosa",
+        "Tea"
+      ]
+    },
+    {
+      "day": "Wed",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal Fry",
+        "Egg Curry"
+      ]
+    },
+    {
+      "day": "Thu",
+      "meal": "breakfast",
+      "dishes": [
+        "Upma",
+        "Coconut Chutney",
+        "Banana"
+      ]
+    },
+    {
+      "day": "Thu",
+      "meal": "lunch",
+      "dishes": [
+        "Steamed Rice",
+        "Rajma",
+        "Avial",
+        "Rasam",
+        "Curd"
+      ]
+    },
+    {
+      "day": "Thu",
+      "meal": "snacks",
+      "dishes": [
+        "Sprouts Salad",
+        "Tea"
+      ]
+    },
+    {
+      "day": "Thu",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal",
+        "Kurma"
+      ]
+    },
+    {
+      "day": "Fri",
+      "meal": "breakfast",
+      "dishes": [
+        "Poori",
+        "Kurma",
+        "Boiled Egg"
+      ]
+    },
+    {
+      "day": "Fri",
+      "meal": "lunch",
+      "dishes": [
+        "Steamed Rice",
+        "Sambar",
+        "Potato Poriyal",
+        "Rasam",
+        "Papad"
+      ]
+    },
+    {
+      "day": "Fri",
+      "meal": "snacks",
+      "dishes": [
+        "Bread Toast",
+        "Milk"
+      ]
+    },
+    {
+      "day": "Fri",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal",
+        "Chicken Curry"
+      ]
+    },
+    {
+      "day": "Sat",
+      "meal": "breakfast",
+      "dishes": [
+        "Idli",
+        "Vada",
+        "Sambar",
+        "Chutney"
+      ]
+    },
+    {
+      "day": "Sat",
+      "meal": "lunch",
+      "dishes": [
+        "Lemon Rice",
+        "Curd Rice",
+        "Poriyal",
+        "Pickle"
+      ]
+    },
+    {
+      "day": "Sat",
+      "meal": "snacks",
+      "dishes": [
+        "Sweet Pongal",
+        "Coffee"
+      ]
+    },
+    {
+      "day": "Sat",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal Tadka",
+        "Paneer Masala"
+      ]
+    },
+    {
+      "day": "Sun",
+      "meal": "breakfast",
+      "dishes": [
+        "Aloo Paratha",
+        "Curd",
+        "Pickle"
+      ]
+    },
+    {
+      "day": "Sun",
+      "meal": "lunch",
+      "dishes": [
+        "Chicken Biryani",
+        "Raita",
+        "Gulab Jamun"
+      ]
+    },
+    {
+      "day": "Sun",
+      "meal": "snacks",
+      "dishes": [
+        "Bajji",
+        "Tea"
+      ]
+    },
+    {
+      "day": "Sun",
+      "meal": "dinner",
+      "dishes": [
+        "Chapati",
+        "Dal",
+        "Mixed Veg Curry"
+      ]
+    }
+  ]
+}

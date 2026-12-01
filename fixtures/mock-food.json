@@ -1,0 +1,790 @@
+{
+  "_note": "Synthetic fixtures shaped like the documented Swiggy Food MCP outputs. Fields starting with _ and 'tags'/'items'/'coupons' on restaurants are mock-internal.",
+  "address": {
+    "id": "addr_demo_hostel_b",
+    "addressLine": "Hostel B Gate 2, CIT Campus, Avinashi Road, Coimbatore 641014",
+    "phoneNumber": "98XXXXXX10",
+    "addressCategory": "Other",
+    "addressTag": "Hostel"
+  },
+  "restaurants": [
+    {
+      "id": "611001",
+      "name": "Grill Theory",
+      "areaName": "Peelamedu",
+      "cuisines": [
+        "Grills",
+        "Healthy Food"
+      ],
+      "avgRating": 4.4,
+      "totalRatings": "2.1K+",
+      "costForTwo": 350,
+      "distanceKm": 1.2,
+      "deliveryTimeMinutes": 22,
+      "deliveryTimeRange": "17-27 mins",
+      "veg": false,
+      "offer": "₹60 OFF ABOVE ₹199",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50001",
+          "name": "Grilled Chicken Breast (200 g)",
+          "price": 189,
+          "isVeg": false,
+          "category": "Grills",
+          "description": "Herb-marinated chicken breast, grilled, with sautéed veggies",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "protein",
+            "grilled",
+            "high protein",
+            "filling"
+          ],
+          "isBestseller": true
+        },
+        {
+          "menu_item_id": "50002",
+          "name": "Peri Peri Grilled Chicken Bowl",
+          "price": 219,
+          "isVeg": false,
+          "category": "Bowls",
+          "description": "Grilled chicken, brown rice, beans, salsa",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "protein",
+            "bowl",
+            "filling",
+            "rice"
+          ]
+        },
+        {
+          "menu_item_id": "50003",
+          "name": "Chicken Tikka Wrap",
+          "price": 149,
+          "isVeg": false,
+          "category": "Wraps",
+          "description": "Whole-wheat wrap, chicken tikka, mint mayo",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "wrap",
+            "protein"
+          ]
+        },
+        {
+          "menu_item_id": "50004",
+          "name": "Grilled Paneer Steak",
+          "price": 199,
+          "isVeg": true,
+          "category": "Grills",
+          "description": "Thick paneer slab, grilled, with salad",
+          "inStock": 1,
+          "tags": [
+            "paneer",
+            "protein",
+            "grilled",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50005",
+          "name": "Masala Chaas",
+          "price": 39,
+          "isVeg": true,
+          "category": "Beverages",
+          "description": "Spiced buttermilk",
+          "inStock": 1,
+          "tags": [
+            "buttermilk",
+            "drink"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "GRILL60",
+          "title": "Flat ₹60 off",
+          "description": "On orders above ₹199",
+          "_rule": {
+            "type": "flat",
+            "value": 60,
+            "min": 199
+          }
+        },
+        {
+          "id": "TRYNEW",
+          "title": "20% off up to ₹40",
+          "description": "On orders above ₹149",
+          "_rule": {
+            "type": "pct",
+            "value": 20,
+            "max": 40,
+            "min": 149
+          }
+        }
+      ]
+    },
+    {
+      "id": "611002",
+      "name": "Paneer Point Bowls",
+      "areaName": "Avinashi Road",
+      "cuisines": [
+        "North Indian",
+        "Bowls"
+      ],
+      "avgRating": 4.3,
+      "totalRatings": "1.4K+",
+      "costForTwo": 300,
+      "distanceKm": 2,
+      "deliveryTimeMinutes": 28,
+      "deliveryTimeRange": "23-33 mins",
+      "veg": true,
+      "offer": "20% OFF UPTO ₹50",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50006",
+          "name": "Paneer Tikka Bowl",
+          "price": 179,
+          "isVeg": true,
+          "category": "Bowls",
+          "description": "Tandoori paneer, jeera rice, rajma, salad",
+          "inStock": 1,
+          "tags": [
+            "paneer",
+            "protein",
+            "bowl",
+            "filling",
+            "rice",
+            "veg"
+          ],
+          "isBestseller": true
+        },
+        {
+          "menu_item_id": "50007",
+          "name": "Paneer Bhurji with 2 Phulkas",
+          "price": 149,
+          "isVeg": true,
+          "category": "Combos",
+          "description": "Scrambled cottage cheese, two phulkas",
+          "inStock": 1,
+          "tags": [
+            "paneer",
+            "protein",
+            "roti",
+            "filling",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50008",
+          "name": "Rajma Chawal Bowl",
+          "price": 129,
+          "isVeg": true,
+          "category": "Bowls",
+          "description": "Kidney bean curry with steamed rice",
+          "inStock": 1,
+          "tags": [
+            "rajma",
+            "rice",
+            "filling",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50009",
+          "name": "Soya Chunk Masala Bowl",
+          "price": 139,
+          "isVeg": true,
+          "category": "Bowls",
+          "description": "Soya chunks in masala, with rice",
+          "inStock": 1,
+          "tags": [
+            "soya",
+            "protein",
+            "bowl",
+            "veg",
+            "filling"
+          ]
+        },
+        {
+          "menu_item_id": "50010",
+          "name": "Sweet Lassi",
+          "price": 59,
+          "isVeg": true,
+          "category": "Beverages",
+          "description": "Thick sweet lassi",
+          "inStock": 1,
+          "tags": [
+            "drink",
+            "curd"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "PANEER50",
+          "title": "20% off up to ₹50",
+          "description": "On orders above ₹129",
+          "_rule": {
+            "type": "pct",
+            "value": 20,
+            "max": 50,
+            "min": 129
+          }
+        }
+      ]
+    },
+    {
+      "id": "611003",
+      "name": "Anna's Egg Corner",
+      "areaName": "Hope College",
+      "cuisines": [
+        "South Indian",
+        "Egg Specials"
+      ],
+      "avgRating": 4.2,
+      "totalRatings": "3.4K+",
+      "costForTwo": 200,
+      "distanceKm": 0.8,
+      "deliveryTimeMinutes": 18,
+      "deliveryTimeRange": "13-23 mins",
+      "veg": false,
+      "offer": "FREE DELIVERY",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50011",
+          "name": "Egg Bhurji (3 eggs) + 2 Chapati",
+          "price": 109,
+          "isVeg": false,
+          "category": "Combos",
+          "description": "Spicy egg bhurji with two chapatis",
+          "inStock": 1,
+          "tags": [
+            "egg",
+            "protein",
+            "chapati",
+            "filling"
+          ],
+          "isBestseller": true
+        },
+        {
+          "menu_item_id": "50012",
+          "name": "Egg Dosa",
+          "price": 79,
+          "isVeg": false,
+          "category": "Dosa",
+          "description": "Crispy dosa topped with egg",
+          "inStock": 1,
+          "tags": [
+            "egg",
+            "dosa"
+          ]
+        },
+        {
+          "menu_item_id": "50013",
+          "name": "Double Egg Omelette",
+          "price": 59,
+          "isVeg": false,
+          "category": "Egg Specials",
+          "description": "Two-egg masala omelette",
+          "inStock": 1,
+          "tags": [
+            "egg",
+            "protein",
+            "omelette"
+          ]
+        },
+        {
+          "menu_item_id": "50014",
+          "name": "Boiled Eggs (4 pcs)",
+          "price": 60,
+          "isVeg": false,
+          "category": "Egg Specials",
+          "description": "Four boiled eggs with pepper and salt",
+          "inStock": 1,
+          "tags": [
+            "egg",
+            "protein",
+            "boiled egg"
+          ]
+        },
+        {
+          "menu_item_id": "50015",
+          "name": "Egg Kothu Parotta",
+          "price": 139,
+          "isVeg": false,
+          "category": "Parotta",
+          "description": "Shredded parotta tossed with egg and salna",
+          "inStock": 1,
+          "tags": [
+            "egg",
+            "parotta",
+            "filling"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "EGGFREE",
+          "title": "Free delivery",
+          "description": "On orders above ₹59",
+          "_rule": {
+            "type": "delivery",
+            "min": 59
+          }
+        },
+        {
+          "id": "ANNA25",
+          "title": "Flat ₹25 off",
+          "description": "On orders above ₹149",
+          "_rule": {
+            "type": "flat",
+            "value": 25,
+            "min": 149
+          }
+        }
+      ]
+    },
+    {
+      "id": "611004",
+      "name": "Green Sprout Kitchen",
+      "areaName": "Peelamedu",
+      "cuisines": [
+        "Healthy Food",
+        "Salads",
+        "South Indian"
+      ],
+      "avgRating": 4.5,
+      "totalRatings": "900+",
+      "costForTwo": 250,
+      "distanceKm": 1.6,
+      "deliveryTimeMinutes": 25,
+      "deliveryTimeRange": "20-30 mins",
+      "veg": true,
+      "offer": "₹40 OFF ABOVE ₹149",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50016",
+          "name": "Moong Sprouts Salad Bowl",
+          "price": 99,
+          "isVeg": true,
+          "category": "Salads",
+          "description": "Sprouted moong, cucumber, onion, lemon, peanuts",
+          "inStock": 1,
+          "tags": [
+            "sprouts",
+            "salad",
+            "protein",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50017",
+          "name": "Curd Rice with Pomegranate",
+          "price": 89,
+          "isVeg": true,
+          "category": "Rice",
+          "description": "Thayir sadam with pomegranate and pickle",
+          "inStock": 1,
+          "tags": [
+            "curd rice",
+            "rice",
+            "veg",
+            "light"
+          ]
+        },
+        {
+          "menu_item_id": "50018",
+          "name": "Besan Chilla with Curd",
+          "price": 119,
+          "isVeg": true,
+          "category": "Breakfast",
+          "description": "Two gram-flour chillas with curd",
+          "inStock": 1,
+          "tags": [
+            "chilla",
+            "protein",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50019",
+          "name": "Chana Sundal + Buttermilk",
+          "price": 79,
+          "isVeg": true,
+          "category": "Snacks",
+          "description": "Chickpea sundal with spiced buttermilk",
+          "inStock": 1,
+          "tags": [
+            "chana",
+            "sundal",
+            "protein",
+            "veg",
+            "snack"
+          ]
+        },
+        {
+          "menu_item_id": "50020",
+          "name": "Ragi Dosa",
+          "price": 69,
+          "isVeg": true,
+          "category": "Dosa",
+          "description": "Finger-millet dosa with chutney",
+          "inStock": 1,
+          "tags": [
+            "ragi",
+            "dosa",
+            "veg"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "GREEN40",
+          "title": "Flat ₹40 off",
+          "description": "On orders above ₹149",
+          "_rule": {
+            "type": "flat",
+            "value": 40,
+            "min": 149
+          }
+        },
+        {
+          "id": "HEALTHY15",
+          "title": "15% off up to ₹30",
+          "description": "On orders above ₹99",
+          "_rule": {
+            "type": "pct",
+            "value": 15,
+            "max": 30,
+            "min": 99
+          }
+        }
+      ]
+    },
+    {
+      "id": "611005",
+      "name": "FitFuel Shakes",
+      "areaName": "Gandhipuram",
+      "cuisines": [
+        "Beverages",
+        "Healthy Food"
+      ],
+      "avgRating": 4.1,
+      "totalRatings": "600+",
+      "costForTwo": 250,
+      "distanceKm": 3.4,
+      "deliveryTimeMinutes": 32,
+      "deliveryTimeRange": "27-37 mins",
+      "veg": true,
+      "offer": "",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50021",
+          "name": "Whey Protein Shake (Chocolate)",
+          "price": 149,
+          "isVeg": true,
+          "category": "Shakes",
+          "description": "24 g whey, milk, banana",
+          "inStock": 1,
+          "tags": [
+            "shake",
+            "protein",
+            "drink",
+            "whey"
+          ],
+          "isBestseller": true
+        },
+        {
+          "menu_item_id": "50022",
+          "name": "Peanut Butter Banana Shake",
+          "price": 129,
+          "isVeg": true,
+          "category": "Shakes",
+          "description": "Peanut butter, banana, milk, oats",
+          "inStock": 1,
+          "tags": [
+            "shake",
+            "protein",
+            "drink",
+            "peanut"
+          ]
+        },
+        {
+          "menu_item_id": "50023",
+          "name": "Greek Yogurt Parfait",
+          "price": 119,
+          "isVeg": true,
+          "category": "Bowls",
+          "description": "Greek yogurt, granola, berries",
+          "inStock": 1,
+          "tags": [
+            "yogurt",
+            "protein",
+            "veg"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "FIT20",
+          "title": "Flat ₹20 off",
+          "description": "On orders above ₹129",
+          "_rule": {
+            "type": "flat",
+            "value": 20,
+            "min": 129
+          }
+        }
+      ]
+    },
+    {
+      "id": "611006",
+      "name": "Kovai Biryani House",
+      "areaName": "Peelamedu",
+      "cuisines": [
+        "Biryani",
+        "South Indian"
+      ],
+      "avgRating": 4,
+      "totalRatings": "5K+",
+      "costForTwo": 400,
+      "distanceKm": 1.9,
+      "deliveryTimeMinutes": 35,
+      "deliveryTimeRange": "30-40 mins",
+      "veg": false,
+      "offer": "",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50024",
+          "name": "Chicken Biryani",
+          "price": 229,
+          "isVeg": false,
+          "category": "Biryani",
+          "description": "Seeraga samba chicken biryani with raita",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "biryani",
+            "rice",
+            "filling"
+          ]
+        },
+        {
+          "menu_item_id": "50025",
+          "name": "Parotta + Chicken Salna (2 pcs)",
+          "price": 129,
+          "isVeg": false,
+          "category": "Parotta",
+          "description": "Two parottas with chicken salna",
+          "inStock": 1,
+          "tags": [
+            "parotta",
+            "chicken",
+            "filling"
+          ]
+        },
+        {
+          "menu_item_id": "50026",
+          "name": "Chicken 65 (200 g)",
+          "price": 169,
+          "isVeg": false,
+          "category": "Starters",
+          "description": "Crispy fried chicken 65",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "protein",
+            "fried"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "BIRYANI30",
+          "title": "Flat ₹30 off",
+          "description": "On orders above ₹249",
+          "_rule": {
+            "type": "flat",
+            "value": 30,
+            "min": 249
+          }
+        }
+      ]
+    },
+    {
+      "id": "611007",
+      "name": "Amma Mess Express",
+      "areaName": "Hope College",
+      "cuisines": [
+        "South Indian",
+        "Meals"
+      ],
+      "avgRating": 4.3,
+      "totalRatings": "2.8K+",
+      "costForTwo": 180,
+      "distanceKm": 0.6,
+      "deliveryTimeMinutes": 15,
+      "deliveryTimeRange": "10-20 mins",
+      "veg": true,
+      "offer": "",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50027",
+          "name": "Mini Meals",
+          "price": 99,
+          "isVeg": true,
+          "category": "Meals",
+          "description": "Rice, sambar, rasam, poriyal, curd",
+          "inStock": 1,
+          "tags": [
+            "meals",
+            "rice",
+            "veg",
+            "filling"
+          ]
+        },
+        {
+          "menu_item_id": "50028",
+          "name": "Sambar Rice + Potato Fry",
+          "price": 79,
+          "isVeg": true,
+          "category": "Rice",
+          "description": "Sambar sadam with potato roast",
+          "inStock": 1,
+          "tags": [
+            "rice",
+            "veg",
+            "filling"
+          ]
+        },
+        {
+          "menu_item_id": "50029",
+          "name": "Idli (3) + Vada",
+          "price": 60,
+          "isVeg": true,
+          "category": "Tiffin",
+          "description": "Soft idlis with medu vada, sambar, chutney",
+          "inStock": 1,
+          "tags": [
+            "idli",
+            "vada",
+            "veg"
+          ]
+        },
+        {
+          "menu_item_id": "50030",
+          "name": "Curd Rice",
+          "price": 60,
+          "isVeg": true,
+          "category": "Rice",
+          "description": "Home-style thayir sadam",
+          "inStock": 1,
+          "tags": [
+            "curd rice",
+            "rice",
+            "veg",
+            "light"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "AMMA20",
+          "title": "Flat ₹20 off",
+          "description": "On orders above ₹99",
+          "_rule": {
+            "type": "flat",
+            "value": 20,
+            "min": 99
+          }
+        }
+      ]
+    },
+    {
+      "id": "611008",
+      "name": "Chettinad Grill Hub",
+      "areaName": "Avinashi Road",
+      "cuisines": [
+        "Chettinad",
+        "Grills"
+      ],
+      "avgRating": 4.2,
+      "totalRatings": "1.1K+",
+      "costForTwo": 450,
+      "distanceKm": 2.6,
+      "deliveryTimeMinutes": 30,
+      "deliveryTimeRange": "25-35 mins",
+      "veg": false,
+      "offer": "₹75 OFF ABOVE ₹249",
+      "availabilityStatus": "OPEN",
+      "items": [
+        {
+          "menu_item_id": "50031",
+          "name": "Tandoori Chicken (Half)",
+          "price": 229,
+          "isVeg": false,
+          "category": "Grills",
+          "description": "Half tandoori chicken with mint chutney",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "protein",
+            "grilled",
+            "tandoori"
+          ]
+        },
+        {
+          "menu_item_id": "50032",
+          "name": "Pepper Chicken Dry + 2 Chapati",
+          "price": 179,
+          "isVeg": false,
+          "category": "Combos",
+          "description": "Chettinad pepper chicken with two chapatis",
+          "inStock": 1,
+          "tags": [
+            "chicken",
+            "protein",
+            "chapati",
+            "filling"
+          ],
+          "isBestseller": true
+        },
+        {
+          "menu_item_id": "50033",
+          "name": "Fish Fry (2 pcs)",
+          "price": 199,
+          "isVeg": false,
+          "category": "Seafood",
+          "description": "Masala-fried seer fish",
+          "inStock": 1,
+          "tags": [
+            "fish",
+            "protein",
+            "fried"
+          ]
+        }
+      ],
+      "coupons": [
+        {
+          "id": "CHETTI75",
+          "title": "Flat ₹75 off",
+          "description": "On orders above ₹249",
+          "_rule": {
+            "type": "flat",
+            "value": 75,
+            "min": 249
+          }
+        }
+      ]
+    }
+  ]
+}

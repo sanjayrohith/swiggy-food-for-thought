@@ -1,0 +1,759 @@
+{
+  "source": "approx., based on IFCT 2017 / INDB values",
+  "note": "Per-serving estimates for typical hostel-mess portions. Not medical advice.",
+  "dishes": [
+    {
+      "name": "Idli",
+      "serving": "2 pieces (100 g)",
+      "kcal": 130,
+      "protein": 4,
+      "carbs": 27,
+      "fat": 0.5,
+      "aliases": [
+        "idly"
+      ]
+    },
+    {
+      "name": "Dosa",
+      "serving": "1 plain (90 g)",
+      "kcal": 170,
+      "protein": 4,
+      "carbs": 28,
+      "fat": 4.5,
+      "aliases": [
+        "plain dosa",
+        "dosai"
+      ]
+    },
+    {
+      "name": "Masala Dosa",
+      "serving": "1 (180 g)",
+      "kcal": 300,
+      "protein": 6,
+      "carbs": 44,
+      "fat": 11,
+      "aliases": []
+    },
+    {
+      "name": "Rava Dosa",
+      "serving": "1 (100 g)",
+      "kcal": 200,
+      "protein": 4,
+      "carbs": 28,
+      "fat": 8,
+      "aliases": []
+    },
+    {
+      "name": "Uttapam",
+      "serving": "1 (120 g)",
+      "kcal": 210,
+      "protein": 6,
+      "carbs": 34,
+      "fat": 5,
+      "aliases": [
+        "oothappam"
+      ]
+    },
+    {
+      "name": "Ven Pongal",
+      "serving": "1 cup (200 g)",
+      "kcal": 260,
+      "protein": 7,
+      "carbs": 38,
+      "fat": 9,
+      "aliases": [
+        "pongal",
+        "khara pongal"
+      ]
+    },
+    {
+      "name": "Sweet Pongal",
+      "serving": "1/2 cup (120 g)",
+      "kcal": 250,
+      "protein": 4,
+      "carbs": 42,
+      "fat": 7,
+      "aliases": [
+        "sakkarai pongal"
+      ]
+    },
+    {
+      "name": "Upma",
+      "serving": "1 cup (200 g)",
+      "kcal": 230,
+      "protein": 6,
+      "carbs": 36,
+      "fat": 7,
+      "aliases": [
+        "rava upma"
+      ]
+    },
+    {
+      "name": "Poha",
+      "serving": "1 cup (180 g)",
+      "kcal": 250,
+      "protein": 5,
+      "carbs": 42,
+      "fat": 7,
+      "aliases": [
+        "aval"
+      ]
+    },
+    {
+      "name": "Vada",
+      "serving": "2 pieces (80 g)",
+      "kcal": 220,
+      "protein": 7,
+      "carbs": 22,
+      "fat": 12,
+      "aliases": [
+        "medu vada",
+        "uzhunnu vada"
+      ]
+    },
+    {
+      "name": "Poori",
+      "serving": "2 pieces (60 g)",
+      "kcal": 220,
+      "protein": 4,
+      "carbs": 26,
+      "fat": 11,
+      "aliases": [
+        "puri"
+      ]
+    },
+    {
+      "name": "Chapati",
+      "serving": "2 pieces (80 g)",
+      "kcal": 200,
+      "protein": 6,
+      "carbs": 36,
+      "fat": 4,
+      "aliases": [
+        "chapathi",
+        "roti",
+        "phulka"
+      ]
+    },
+    {
+      "name": "Parotta",
+      "serving": "1 piece (90 g)",
+      "kcal": 280,
+      "protein": 6,
+      "carbs": 38,
+      "fat": 12,
+      "aliases": [
+        "paratha",
+        "porotta"
+      ]
+    },
+    {
+      "name": "Aloo Paratha",
+      "serving": "1 (120 g)",
+      "kcal": 290,
+      "protein": 6,
+      "carbs": 40,
+      "fat": 12,
+      "aliases": []
+    },
+    {
+      "name": "Bread Toast",
+      "serving": "2 slices (60 g)",
+      "kcal": 170,
+      "protein": 5,
+      "carbs": 30,
+      "fat": 3,
+      "aliases": [
+        "bread",
+        "toast"
+      ]
+    },
+    {
+      "name": "Bread Omelette",
+      "serving": "1 serving",
+      "kcal": 290,
+      "protein": 14,
+      "carbs": 28,
+      "fat": 13,
+      "aliases": []
+    },
+    {
+      "name": "Boiled Egg",
+      "serving": "1 egg (50 g)",
+      "kcal": 75,
+      "protein": 6.5,
+      "carbs": 0.5,
+      "fat": 5,
+      "aliases": [
+        "egg boiled"
+      ]
+    },
+    {
+      "name": "Omelette",
+      "serving": "2-egg (110 g)",
+      "kcal": 190,
+      "protein": 13,
+      "carbs": 2,
+      "fat": 14,
+      "aliases": [
+        "omlette"
+      ]
+    },
+    {
+      "name": "Egg Bhurji",
+      "serving": "2-egg (130 g)",
+      "kcal": 210,
+      "protein": 13,
+      "carbs": 4,
+      "fat": 15,
+      "aliases": [
+        "egg scramble"
+      ]
+    },
+    {
+      "name": "Egg Curry",
+      "serving": "2 eggs + gravy (200 g)",
+      "kcal": 260,
+      "protein": 14,
+      "carbs": 8,
+      "fat": 19,
+      "aliases": [
+        "egg masala",
+        "muttai kuzhambu"
+      ]
+    },
+    {
+      "name": "Steamed Rice",
+      "serving": "1 cup (150 g)",
+      "kcal": 195,
+      "protein": 4,
+      "carbs": 43,
+      "fat": 0.4,
+      "aliases": [
+        "rice",
+        "white rice",
+        "plain rice"
+      ]
+    },
+    {
+      "name": "Curd Rice",
+      "serving": "1 cup (200 g)",
+      "kcal": 230,
+      "protein": 6,
+      "carbs": 36,
+      "fat": 6,
+      "aliases": [
+        "thayir sadam",
+        "dahi chawal"
+      ]
+    },
+    {
+      "name": "Lemon Rice",
+      "serving": "1 cup (180 g)",
+      "kcal": 280,
+      "protein": 5,
+      "carbs": 46,
+      "fat": 8,
+      "aliases": [
+        "chitranna",
+        "elumichai sadam"
+      ]
+    },
+    {
+      "name": "Tomato Rice",
+      "serving": "1 cup (180 g)",
+      "kcal": 270,
+      "protein": 5,
+      "carbs": 45,
+      "fat": 8,
+      "aliases": [
+        "thakkali sadam"
+      ]
+    },
+    {
+      "name": "Tamarind Rice",
+      "serving": "1 cup (180 g)",
+      "kcal": 300,
+      "protein": 5,
+      "carbs": 48,
+      "fat": 10,
+      "aliases": [
+        "puliyodarai",
+        "puliyogare"
+      ]
+    },
+    {
+      "name": "Coconut Rice",
+      "serving": "1 cup (180 g)",
+      "kcal": 320,
+      "protein": 5,
+      "carbs": 44,
+      "fat": 13,
+      "aliases": [
+        "thengai sadam"
+      ]
+    },
+    {
+      "name": "Jeera Rice",
+      "serving": "1 cup (160 g)",
+      "kcal": 240,
+      "protein": 4,
+      "carbs": 42,
+      "fat": 6,
+      "aliases": []
+    },
+    {
+      "name": "Veg Biryani",
+      "serving": "1 plate (250 g)",
+      "kcal": 380,
+      "protein": 8,
+      "carbs": 58,
+      "fat": 12,
+      "aliases": [
+        "vegetable biryani"
+      ]
+    },
+    {
+      "name": "Chicken Biryani",
+      "serving": "1 plate (300 g)",
+      "kcal": 520,
+      "protein": 24,
+      "carbs": 60,
+      "fat": 19,
+      "aliases": []
+    },
+    {
+      "name": "Veg Pulao",
+      "serving": "1 cup (180 g)",
+      "kcal": 260,
+      "protein": 5,
+      "carbs": 42,
+      "fat": 8,
+      "aliases": [
+        "pulao"
+      ]
+    },
+    {
+      "name": "Bisi Bele Bath",
+      "serving": "1 cup (220 g)",
+      "kcal": 300,
+      "protein": 9,
+      "carbs": 46,
+      "fat": 9,
+      "aliases": [
+        "sambar rice",
+        "sambar sadam"
+      ]
+    },
+    {
+      "name": "Sambar",
+      "serving": "1 bowl (150 ml)",
+      "kcal": 110,
+      "protein": 5,
+      "carbs": 15,
+      "fat": 3.5,
+      "aliases": [
+        "sambhar"
+      ]
+    },
+    {
+      "name": "Rasam",
+      "serving": "1 bowl (150 ml)",
+      "kcal": 50,
+      "protein": 1.5,
+      "carbs": 8,
+      "fat": 1.5,
+      "aliases": [
+        "saaru"
+      ]
+    },
+    {
+      "name": "Dal",
+      "serving": "1 bowl (150 g)",
+      "kcal": 150,
+      "protein": 8,
+      "carbs": 20,
+      "fat": 4,
+      "aliases": [
+        "dal tadka",
+        "dal fry",
+        "paruppu",
+        "toor dal"
+      ]
+    },
+    {
+      "name": "Moong Dal",
+      "serving": "1 bowl (150 g)",
+      "kcal": 140,
+      "protein": 9,
+      "carbs": 19,
+      "fat": 3,
+      "aliases": [
+        "pesarattu dal"
+      ]
+    },
+    {
+      "name": "Rajma",
+      "serving": "1 bowl (150 g)",
+      "kcal": 190,
+      "protein": 9,
+      "carbs": 26,
+      "fat": 5,
+      "aliases": [
+        "rajma masala",
+        "kidney beans"
+      ]
+    },
+    {
+      "name": "Chana Masala",
+      "serving": "1 bowl (150 g)",
+      "kcal": 210,
+      "protein": 9,
+      "carbs": 28,
+      "fat": 7,
+      "aliases": [
+        "chole",
+        "chickpea curry"
+      ]
+    },
+    {
+      "name": "Kootu",
+      "serving": "1 bowl (150 g)",
+      "kcal": 140,
+      "protein": 6,
+      "carbs": 16,
+      "fat": 6,
+      "aliases": [
+        "mixed veg kootu",
+        "chow chow kootu"
+      ]
+    },
+    {
+      "name": "Poriyal",
+      "serving": "1 bowl (100 g)",
+      "kcal": 90,
+      "protein": 2.5,
+      "carbs": 10,
+      "fat": 5,
+      "aliases": [
+        "beans poriyal",
+        "cabbage poriyal",
+        "thoran",
+        "palya"
+      ]
+    },
+    {
+      "name": "Avial",
+      "serving": "1 bowl (150 g)",
+      "kcal": 150,
+      "protein": 3,
+      "carbs": 12,
+      "fat": 10,
+      "aliases": [
+        "aviyal"
+      ]
+    },
+    {
+      "name": "Kurma",
+      "serving": "1 bowl (150 g)",
+      "kcal": 180,
+      "protein": 4,
+      "carbs": 14,
+      "fat": 12,
+      "aliases": [
+        "veg kurma",
+        "korma"
+      ]
+    },
+    {
+      "name": "Aloo Gobi",
+      "serving": "1 bowl (150 g)",
+      "kcal": 160,
+      "protein": 4,
+      "carbs": 20,
+      "fat": 8,
+      "aliases": []
+    },
+    {
+      "name": "Mixed Veg Curry",
+      "serving": "1 bowl (150 g)",
+      "kcal": 150,
+      "protein": 4,
+      "carbs": 16,
+      "fat": 8,
+      "aliases": [
+        "veg curry",
+        "mix veg"
+      ]
+    },
+    {
+      "name": "Paneer Butter Masala",
+      "serving": "1 bowl (150 g)",
+      "kcal": 320,
+      "protein": 12,
+      "carbs": 12,
+      "fat": 25,
+      "aliases": [
+        "paneer masala",
+        "paneer curry"
+      ]
+    },
+    {
+      "name": "Palak Paneer",
+      "serving": "1 bowl (150 g)",
+      "kcal": 260,
+      "protein": 12,
+      "carbs": 10,
+      "fat": 19,
+      "aliases": []
+    },
+    {
+      "name": "Chicken Curry",
+      "serving": "1 bowl (200 g)",
+      "kcal": 290,
+      "protein": 24,
+      "carbs": 8,
+      "fat": 18,
+      "aliases": [
+        "chicken gravy",
+        "chicken kuzhambu"
+      ]
+    },
+    {
+      "name": "Chicken 65",
+      "serving": "1 plate (120 g)",
+      "kcal": 300,
+      "protein": 22,
+      "carbs": 12,
+      "fat": 18,
+      "aliases": []
+    },
+    {
+      "name": "Chicken Chettinad",
+      "serving": "1 bowl (200 g)",
+      "kcal": 320,
+      "protein": 25,
+      "carbs": 8,
+      "fat": 21,
+      "aliases": []
+    },
+    {
+      "name": "Fish Curry",
+      "serving": "1 bowl (200 g)",
+      "kcal": 230,
+      "protein": 20,
+      "carbs": 7,
+      "fat": 13,
+      "aliases": [
+        "meen kuzhambu"
+      ]
+    },
+    {
+      "name": "Fish Fry",
+      "serving": "1 piece (100 g)",
+      "kcal": 210,
+      "protein": 20,
+      "carbs": 5,
+      "fat": 12,
+      "aliases": []
+    },
+    {
+      "name": "Mutton Curry",
+      "serving": "1 bowl (200 g)",
+      "kcal": 350,
+      "protein": 24,
+      "carbs": 6,
+      "fat": 26,
+      "aliases": []
+    },
+    {
+      "name": "Curd",
+      "serving": "1 cup (150 g)",
+      "kcal": 90,
+      "protein": 5,
+      "carbs": 7,
+      "fat": 4.5,
+      "aliases": [
+        "yogurt",
+        "thayir",
+        "dahi"
+      ]
+    },
+    {
+      "name": "Buttermilk",
+      "serving": "1 glass (250 ml)",
+      "kcal": 40,
+      "protein": 2,
+      "carbs": 5,
+      "fat": 1.5,
+      "aliases": [
+        "moru",
+        "chaas",
+        "majjige"
+      ]
+    },
+    {
+      "name": "Raita",
+      "serving": "1 bowl (100 g)",
+      "kcal": 70,
+      "protein": 3,
+      "carbs": 6,
+      "fat": 3.5,
+      "aliases": [
+        "onion raita"
+      ]
+    },
+    {
+      "name": "Milk",
+      "serving": "1 glass (200 ml)",
+      "kcal": 125,
+      "protein": 6.5,
+      "carbs": 9.5,
+      "fat": 7,
+      "aliases": []
+    },
+    {
+      "name": "Tea",
+      "serving": "1 cup (150 ml)",
+      "kcal": 70,
+      "protein": 2,
+      "carbs": 10,
+      "fat": 2,
+      "aliases": [
+        "chai"
+      ]
+    },
+    {
+      "name": "Coffee",
+      "serving": "1 cup (150 ml)",
+      "kcal": 80,
+      "protein": 2.5,
+      "carbs": 10,
+      "fat": 3,
+      "aliases": [
+        "filter coffee"
+      ]
+    },
+    {
+      "name": "Banana",
+      "serving": "1 medium (110 g)",
+      "kcal": 105,
+      "protein": 1.3,
+      "carbs": 27,
+      "fat": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Sprouts Salad",
+      "serving": "1 bowl (100 g)",
+      "kcal": 110,
+      "protein": 7,
+      "carbs": 18,
+      "fat": 1,
+      "aliases": [
+        "sundal",
+        "moong sprouts",
+        "chana sundal"
+      ]
+    },
+    {
+      "name": "Vegetable Salad",
+      "serving": "1 bowl (100 g)",
+      "kcal": 40,
+      "protein": 1.5,
+      "carbs": 8,
+      "fat": 0.3,
+      "aliases": [
+        "salad",
+        "green salad"
+      ]
+    },
+    {
+      "name": "Payasam",
+      "serving": "1/2 cup (120 g)",
+      "kcal": 210,
+      "protein": 4,
+      "carbs": 34,
+      "fat": 7,
+      "aliases": [
+        "kheer",
+        "semiya payasam"
+      ]
+    },
+    {
+      "name": "Gulab Jamun",
+      "serving": "2 pieces (60 g)",
+      "kcal": 220,
+      "protein": 3,
+      "carbs": 34,
+      "fat": 8,
+      "aliases": []
+    },
+    {
+      "name": "Samosa",
+      "serving": "1 piece (70 g)",
+      "kcal": 250,
+      "protein": 4,
+      "carbs": 26,
+      "fat": 14,
+      "aliases": []
+    },
+    {
+      "name": "Bajji",
+      "serving": "3 pieces (90 g)",
+      "kcal": 230,
+      "protein": 4,
+      "carbs": 24,
+      "fat": 13,
+      "aliases": [
+        "bonda",
+        "pakoda",
+        "pakora"
+      ]
+    },
+    {
+      "name": "Pickle",
+      "serving": "1 tbsp (15 g)",
+      "kcal": 30,
+      "protein": 0.2,
+      "carbs": 1,
+      "fat": 3,
+      "aliases": [
+        "oorugai",
+        "achar"
+      ]
+    },
+    {
+      "name": "Papad",
+      "serving": "1 piece (12 g)",
+      "kcal": 50,
+      "protein": 2,
+      "carbs": 6,
+      "fat": 2,
+      "aliases": [
+        "appalam",
+        "papadum"
+      ]
+    },
+    {
+      "name": "Coconut Chutney",
+      "serving": "2 tbsp (40 g)",
+      "kcal": 90,
+      "protein": 1.5,
+      "carbs": 4,
+      "fat": 8,
+      "aliases": [
+        "chutney"
+      ]
+    },
+    {
+      "name": "Tomato Chutney",
+      "serving": "2 tbsp (40 g)",
+      "kcal": 50,
+      "protein": 1,
+      "carbs": 6,
+      "fat": 2.5,
+      "aliases": []
+    }
+  ]
+}
