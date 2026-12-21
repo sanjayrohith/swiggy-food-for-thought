@@ -139,7 +139,7 @@ export default function Chat() {
       <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background/95 px-5 py-3 backdrop-blur">
         <div>
           <h1 className="text-base font-medium text-stone-900">Fill my gap</h1>
-          <p className="text-[11px] text-stone-500">{status?.claude ? `Claude · ${status.claude}` : "Deterministic planner (no API key)"} · Swiggy Food MCP</p>
+          <p className="text-[11px] text-stone-500">{status?.claude ? `Claude · ${status.claude}` : "Rule-based planner"} · Swiggy Food MCP{status?.mode === "live" ? "" : " (mock)"}</p>
         </div>
         <button onClick={() => { setChat(() => []); clearTraces(); }} className="rounded-full p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="New conversation">
           <RotateCcw className="size-4" />

@@ -2,6 +2,7 @@ import { kvGet, kvSet } from "@/lib/db";
 import { DEFAULT_MAX_TOOL_CALLS, checkCart, newLedger, type KnownItem, type PolicyContext } from "@/lib/guardrails/policy";
 import type { FoodCart } from "@/lib/mcp/tools";
 import { estimateDeliveryMacros } from "@/lib/nutrition/delivery";
+import { isHosted } from "@/lib/session";
 import { getProfile, getToday } from "@/lib/state";
 import type { CartReview, StreamEvent } from "./events";
 import { ToolGateway, extractCart, newKnowledge } from "./gateway";
@@ -22,7 +23,7 @@ export function estimateCouponSaving(title: string, description: string, itemTot
 }
 
 export function simulateOrders(): boolean {
-  return process.env.DEMO_SIMULATE_ORDER !== "false";
+  return isHosted() || process.env.DEMO_SIMULATE_ORDER !== "false";
 }
 
 export async function runBuildCart(menuItemId: string, allowSwitch: boolean, emit: (e: StreamEvent) => void): Promise<void> {

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import fixturesJson from "../../../fixtures/mock-food.json";
 import { toolInputShapes, type CartItem, type FoodCart, type FoodToolName } from "./tools";
+import { currentSessionId, runInSession, sessionValue } from "@/lib/session";
 
 /**
  * In-process mock of the Swiggy Food MCP server. Same tool names + input schemas as
@@ -34,13 +35,12 @@ interface Fixtures { address: { id: string; addressLine: string; phoneNumber: st
 const fixtures = fixturesJson as unknown as Fixtures;
 
 interface MockCartState { restaurantId: string | null; lines: { menu_item_id: string; quantity: number }[]; coupon: string | null; cartSeq: number }
-const g = globalThis as unknown as { __mockCart?: MockCartState };
+/** The mock server's cart belongs to the current visitor, like a real Swiggy cart belongs to an account. */
 function cartState(): MockCartState {
-  if (!g.__mockCart) g.__mockCart = { restaurantId: null, lines: [], coupon: null, cartSeq: 1 };
-  return g.__mockCart;
+  return sessionValue<MockCartState>("mock-cart", () => ({ restaurantId: null, lines: [], coupon: null, cartSeq: 1 }));
 }
 export function resetMockCart(): void {
-  g.__mockCart = { restaurantId: null, lines: [], coupon: null, cartSeq: 1 };
+  Object.assign(cartState(), { restaurantId: null, lines: [], coupon: null, cartSeq: 1 });
 }
 
 /* ---------- recorded replay ---------- */
@@ -283,6 +283,7 @@ export const mockHandlers: { [K in FoodToolName]?: (args: Record<string, unknown
 const REPLAYABLE = new Set<FoodToolName>(["search_restaurants", "search_menu", "get_restaurant_menu"]);
 
 export function createMockServer(): McpServer {
+  const sid = currentSessionId(); // one server per visitor; pin its handlers to them
   const server = new McpServer({ name: "swiggy-food-mock", version: "1.0.0" });
   for (const name of Object.keys(toolInputShapes) as FoodToolName[]) {
     const handler = mockHandlers[name];
@@ -290,7 +291,7 @@ export function createMockServer(): McpServer {
     server.registerTool(name, { description: `[mock] Swiggy Food ${name}`, inputSchema: toolInputShapes[name] }, async (args: Record<string, unknown>) => {
       await new Promise((r) => setTimeout(r, 180 + Math.random() * 320)); // realistic latency for the trace panel
       const replay = REPLAYABLE.has(name) ? recorded(name, args) : null;
-      const result = replay ?? handler(args);
+      const result = replay ?? runInSession(sid, () => handler(args));
       learnFrom(result);
       return result;
     });

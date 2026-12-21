@@ -4,11 +4,14 @@ import { hasLiveTokens } from "@/lib/mcp/oauth";
 import { claudeModel, hasClaude } from "@/lib/agent/llm";
 import { simulateOrders } from "@/lib/agent/cart";
 import { getProfile } from "@/lib/state";
+import { isHosted } from "@/lib/session";
+import { withSession } from "@/lib/http/with-session";
 
-export async function GET() {
+export const GET = withSession(async () => {
   await connection();
   const mode = getMode();
   return Response.json({
+    hosted: isHosted(),
     mode,
     label: modeLabel(mode),
     swiggyConnected: hasLiveTokens(),
@@ -16,4 +19,4 @@ export async function GET() {
     simulateOrders: simulateOrders(),
     onboarded: Boolean(getProfile()),
   });
-}
+});

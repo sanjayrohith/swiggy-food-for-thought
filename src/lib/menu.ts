@@ -1,7 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { kvSet } from "@/lib/db";
 import type { MealSlot } from "@/lib/db/schema";
-import { claude, claudeModel, hasClaude, parseJsonLoose, textOf } from "@/lib/agent/llm";
+import { askClaude, claudeModel, hasClaude, parseJsonLoose, textOf } from "@/lib/agent/llm";
 import { lookupDish } from "@/lib/nutrition/mess";
 import { DAYS } from "@/lib/state";
 import { SAMPLE_MENU, type MenuEntry } from "@/lib/seed";
@@ -31,13 +31,13 @@ Use common dish names in Title Case, fix obvious OCR typos, one dish per array i
 export type ParseResult = { entries: MenuEntry[]; source: "claude-vision" | "sample"; warning?: string };
 
 export async function parseMenuFile(bytes: Buffer, mime: string): Promise<ParseResult> {
-  if (!hasClaude()) return { entries: SAMPLE_MENU.entries, source: "sample", warning: "No ANTHROPIC_API_KEY set — loaded the bundled sample menu instead of parsing your file." };
+  if (!hasClaude()) return { entries: SAMPLE_MENU.entries, source: "sample", warning: "Claude vision isn't available right now, so this is the sample menu, not your file." };
   const data = bytes.toString("base64");
   const block: Anthropic.ContentBlockParam =
     mime === "application/pdf"
       ? { type: "document", source: { type: "base64", media_type: "application/pdf", data } }
       : { type: "image", source: { type: "base64", media_type: (["image/png", "image/gif", "image/webp"].includes(mime) ? mime : "image/jpeg") as "image/jpeg" | "image/png" | "image/gif" | "image/webp", data } };
-  const resp = await claude().messages.create(
+  const resp = await askClaude(
     { model: claudeModel(), max_tokens: 8000, messages: [{ role: "user", content: [block, { type: "text", text: PARSE_PROMPT }] }] },
     { timeout: 90_000 },
   );
@@ -52,7 +52,7 @@ export async function estimateUnknownDishes(entries: MenuEntry[]): Promise<strin
   const unknown = Array.from(new Set(entries.flatMap((e) => e.dishes))).filter((d) => !lookupDish(d));
   if (unknown.length === 0 || !hasClaude()) return unknown;
   try {
-    const resp = await claude().messages.create(
+    const resp = await askClaude(
       {
         model: claudeModel(),
         max_tokens: 4000,

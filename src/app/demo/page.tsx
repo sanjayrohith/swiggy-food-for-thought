@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /** /demo — wipe the DB and seed the "Arjun" persona so the recorded journey is repeatable. */
 export default function DemoReset() {
-  const { refreshStatus, clearTraces, setChat } = useApp();
+  const { status, refreshStatus, clearTraces, setChat } = useApp();
   const [state, setState] = useState<"working" | "done" | "error">("working");
   useEffect(() => {
     sessionStorage.clear();
@@ -45,6 +45,7 @@ export default function DemoReset() {
           ))}
         </dl>
         <p className="mt-4 rounded-xl bg-stone-100 p-3 text-sm text-stone-700">Tonight he skipped the mess dinner (chapati + dal). 7 days of history are seeded.</p>
+        {status?.hosted && <p className="mt-3 text-xs text-stone-500">This demo is private to your browser. Restaurants are sample data and no real order can be placed.</p>}
       </div>
       <div className="grid gap-2">
         <Link href="/today" className={cn(buttonVariants({ variant: "brand", size: "lg" }), "h-12 rounded-2xl text-base", state !== "done" && "pointer-events-none opacity-50")}>

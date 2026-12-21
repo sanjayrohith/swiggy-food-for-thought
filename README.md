@@ -21,7 +21,7 @@ Open <http://localhost:3000/demo>. This resets the database and seeds the person
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the app on :3000 |
-| `npm test` | Vitest: guardrail policy + nutrition gap maths (30 tests) |
+| `npm test` | Vitest: guardrail policy + nutrition gap maths + visitor isolation (35 tests) |
 | `npm run smoke` | Headless end-to-end run in mock mode (search → cart → coupon → simulated order → idempotent re-submit), using a temp DB |
 | `npm run record` | In live mode: record real read-only Swiggy responses into `fixtures/recorded/` |
 | `npm run typecheck` / `npm run lint` | TypeScript strict / ESLint |
@@ -61,6 +61,20 @@ npm run record
 ```
 
 This records `search_menu`, `search_restaurants` and `get_restaurant_menu` into `fixtures/recorded/`. In mock mode, those calls replay the real data (badge: **MOCK (recorded)**) and the mock cart, coupon and order tools work on top of it. `get_addresses` is used only to resolve an id and is **never written to disk**.
+
+## Hosting a public demo link
+
+The hosted build is meant for judges opening one link at the same time. It turns on when `MESSMATE_HOSTED=true` (Render's own `RENDER=true` also triggers it):
+
+- **Private demo per visitor.** `src/proxy.ts` gives each browser an httpOnly session cookie. The database (in memory), mock cart and MCP client are all stored per session (`src/lib/session.ts`), seeded on first visit and re-seeded if the server restarts or the day changes.
+- **No Swiggy account can be attached.** The mode is forced to mock, Connect Swiggy and its OAuth routes are refused, and orders are always simulated.
+- **Claude is optional and capped.** With `ANTHROPIC_API_KEY` set, `CLAUDE_CALLS_PER_VISITOR` (30) and `CLAUDE_CALLS_PER_DAY` (400) limit spend. Over the cap the app falls back to the rule-based planner.
+
+Deploy with the included `render.yaml` + `Dockerfile` (Render → New → Blueprint → pick this repo). Run **one instance only**: sessions live in that process's memory. To try it locally:
+
+```bash
+docker build -t messmate-demo . && docker run --rm -p 3100:3000 messmate-demo
+```
 
 ## How it works
 

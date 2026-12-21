@@ -1,8 +1,10 @@
+import { isHosted } from "@/lib/session";
 import { beginLiveAuth, setMode } from "@/lib/mcp/client";
 import { appUrl } from "@/lib/mcp/oauth";
 
 /** Start Swiggy OAuth (PKCE + DCR handled by the MCP SDK) and send the browser to Swiggy's consent page. */
 export async function GET() {
+  if (isHosted()) return new Response("Connecting a Swiggy account is switched off on the hosted demo.", { status: 403 });
   try {
     const url = await beginLiveAuth();
     if (!url) {

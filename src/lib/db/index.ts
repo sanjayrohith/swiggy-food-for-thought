@@ -4,6 +4,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { eq } from "drizzle-orm";
 import * as schema from "./schema";
+import { LOCAL_SESSION, currentSessionId, sessionValue } from "@/lib/session";
 
 const DDL = `
 CREATE TABLE IF NOT EXISTS profile (
@@ -24,23 +25,25 @@ CREATE TABLE IF NOT EXISTS order_locks (lock_key TEXT PRIMARY KEY, order_id TEXT
 `;
 
 type DB = BetterSQLite3Database<typeof schema>;
-const g = globalThis as unknown as { __messmateDb?: DB; __messmateSqlite?: Database.Database };
+/** Local: a file on disk. Hosted: a private in-memory database per visitor (re-seeded if the server restarts). */
+function openDatabase(): Database.Database {
+  let file = ":memory:";
+  if (currentSessionId() === LOCAL_SESSION) {
+    file = process.env.MESSMATE_DB ?? path.join(process.cwd(), "data", "messmate.db");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+  }
+  const sqlite = new Database(file);
+  sqlite.pragma("journal_mode = WAL");
+  sqlite.exec(DDL);
+  return sqlite;
+}
 
 export function getSqlite(): Database.Database {
-  if (!g.__messmateSqlite) {
-    const file = process.env.MESSMATE_DB ?? path.join(process.cwd(), "data", "messmate.db");
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    const sqlite = new Database(file);
-    sqlite.pragma("journal_mode = WAL");
-    sqlite.exec(DDL);
-    g.__messmateSqlite = sqlite;
-  }
-  return g.__messmateSqlite;
+  return sessionValue("sqlite", openDatabase, (db) => db.close());
 }
 
 export function getDb(): DB {
-  if (!g.__messmateDb) g.__messmateDb = drizzle(getSqlite(), { schema });
-  return g.__messmateDb;
+  return sessionValue("drizzle", () => drizzle(getSqlite(), { schema }));
 }
 
 export function kvGet<T>(key: string): T | undefined {

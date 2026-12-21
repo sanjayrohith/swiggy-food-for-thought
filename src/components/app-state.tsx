@@ -5,6 +5,8 @@ import type { MealOption, TraceEvent } from "@/lib/agent/events";
 import { getJson, sendJson } from "@/lib/client/stream";
 
 export interface Status {
+  /** public link: private per-visitor demo, mock data only */
+  hosted: boolean;
   mode: "live" | "mock";
   label: string;
   swiggyConnected: boolean;

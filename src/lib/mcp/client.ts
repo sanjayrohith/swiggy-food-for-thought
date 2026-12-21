@@ -7,6 +7,7 @@ import { kvGet, kvSet } from "@/lib/db";
 import { createMockServer, hasRecordings } from "./mock-server";
 import { SqliteOAuthProvider, pendingAuthorizationUrl, swiggyFetch } from "./oauth";
 import type { FoodToolName } from "./tools";
+import { isHosted, sessionValue } from "@/lib/session";
 
 export type McpMode = "live" | "mock";
 
@@ -24,6 +25,7 @@ export class ToolCallError extends Error {
 }
 
 export function getMode(): McpMode {
+  if (isHosted()) return "mock"; // a public link must never act on anyone's Swiggy account
   const override = kvGet<McpMode>("settings:mcp_mode");
   if (override === "live" || override === "mock") return override;
   return process.env.MCP_MODE === "live" ? "live" : "mock";
@@ -40,13 +42,14 @@ export function foodUrl(): URL {
   return new URL(process.env.SWIGGY_MCP_FOOD_URL ?? "https://mcp.swiggy.com/food");
 }
 
-const g = globalThis as unknown as { __mcpClients?: Partial<Record<McpMode, Promise<Client>>> };
-function clients() {
-  if (!g.__mcpClients) g.__mcpClients = {};
-  return g.__mcpClients;
+type ClientMap = Partial<Record<McpMode, Promise<Client>>>;
+function clients(): ClientMap {
+  return sessionValue<ClientMap>("mcp-clients", () => ({}), closeAll);
 }
 export function resetClients(): void {
-  const c = clients();
+  closeAll(clients());
+}
+function closeAll(c: ClientMap): void {
   for (const k of Object.keys(c) as McpMode[]) {
     void c[k]?.then((cl) => cl.close()).catch(() => undefined);
     delete c[k];
@@ -63,6 +66,7 @@ async function connectMock(): Promise<Client> {
 }
 
 function liveTransport(): StreamableHTTPClientTransport {
+  if (isHosted()) throw new Error("Live Swiggy is switched off on the hosted demo.");
   return new StreamableHTTPClientTransport(foodUrl(), { authProvider: new SqliteOAuthProvider(), fetch: swiggyFetch });
 }
 

@@ -9,7 +9,7 @@ export default function Home() {
   const { status } = useApp();
   const router = useRouter();
   useEffect(() => {
-    if (status) router.replace(status.onboarded ? "/today" : "/onboarding");
+    if (status) router.replace(status.hosted ? "/demo" : status.onboarded ? "/today" : "/onboarding");
   }, [status, router]);
   return (
     <div className="space-y-3 p-5">

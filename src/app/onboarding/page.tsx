@@ -27,6 +27,7 @@ const DEFAULTS: Form = { name: "", college: "", hostel: "", deliveryPoint: "", d
 export default function Onboarding() {
   const router = useRouter();
   const { status, refreshStatus, setMode } = useApp();
+  const hosted = status?.hosted ?? false;
   const [f, setF] = useState<Form>(DEFAULTS);
   const [saving, setSaving] = useState<"demo" | "swiggy" | null>(null);
   const [notice, setNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
@@ -137,16 +138,18 @@ export default function Onboarding() {
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
       <div className="mt-6 space-y-2">
-        <Button variant="brand" onClick={() => save("swiggy")} disabled={saving !== null} className="h-12 w-full rounded-2xl text-base">
+        {!hosted && <Button variant="brand" onClick={() => save("swiggy")} disabled={saving !== null} className="h-12 w-full rounded-2xl text-base">
           {saving === "swiggy" ? <Loader2 className="size-4 animate-spin" /> : <Link2 className="size-4" />}
           {status?.swiggyConnected ? "Swiggy connected · continue" : "Connect Swiggy"}
-        </Button>
-        <Button variant="outline" onClick={() => save("demo")} disabled={saving !== null} className="h-11 w-full rounded-2xl">
+        </Button>}
+        <Button variant={hosted ? "brand" : "outline"} onClick={() => save("demo")} disabled={saving !== null} className={hosted ? "h-12 w-full rounded-2xl text-base" : "h-11 w-full rounded-2xl"}>
           {saving === "demo" && <Loader2 className="size-4 animate-spin" />}
           Use demo data
         </Button>
         <p className="pt-1 text-center text-[11px] leading-relaxed text-stone-500">
-          Connecting opens Swiggy&apos;s sign-in (OAuth 2.1 + PKCE). MessMate never sees your password and never places an order without your tap.
+          {hosted
+            ? "Connecting a Swiggy account is switched off on this public demo. MessMate never places an order without your tap."
+            : "Connecting opens Swiggy's sign-in (OAuth 2.1 + PKCE). MessMate never sees your password and never places an order without your tap."}
         </p>
         <div className="text-center">
           <PoweredBy />

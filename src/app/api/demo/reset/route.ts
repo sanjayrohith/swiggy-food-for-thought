@@ -1,6 +1,7 @@
 import { seedDemoPersona } from "@/lib/seed";
+import { withSession } from "@/lib/http/with-session";
 
-export async function POST() {
+export const POST = withSession(async () => {
   seedDemoPersona();
   return Response.json({ ok: true });
-}
+});

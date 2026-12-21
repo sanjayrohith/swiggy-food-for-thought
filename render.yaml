@@ -1,0 +1,17 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: messmate
+    runtime: docker
+    plan: free # sleeps when idle; use a paid plan while judging for instant loads
+    region: singapore
+    numInstances: 1 # demo sessions live in this process's memory
+    healthCheckPath: /api/health
+    envVars:
+      - key: MESSMATE_HOSTED
+        value: "true"
+      - key: TZ
+        value: Asia/Kolkata
+      # Optional: turns on Claude planning and menu vision. Paste it in Render's dashboard, never in git.
+      - key: ANTHROPIC_API_KEY
+        sync: false

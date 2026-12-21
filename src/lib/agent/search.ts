@@ -8,7 +8,7 @@ import { estimateAllIn, optionScore, wantsFillingFrom } from "@/lib/nutrition/ga
 import { getToday } from "@/lib/state";
 import type { GapSummary, MealOption, StreamEvent } from "./events";
 import { BlockedError, ToolGateway, newKnowledge, type MutableKnowledge } from "./gateway";
-import { claude, claudeModel, effortParams, hasClaude, parseJsonLoose, textOf } from "./llm";
+import { askClaude, claudeModel, effortParams, hasClaude, parseJsonLoose, textOf } from "./llm";
 
 export interface AgentSession {
   createdAt: number;
@@ -131,7 +131,7 @@ async function claudePlanner(gw: ToolGateway, emit: (e: StreamEvent) => void, us
     },
   ];
   for (let turn = 0; turn < 6; turn++) {
-    const resp = await claude().messages.create({ model: claudeModel(), max_tokens: 4000, system: SYSTEM, tools: anthropicTools(), messages, ...effortParams() });
+    const resp = await askClaude({ model: claudeModel(), max_tokens: 4000, system: SYSTEM, tools: anthropicTools(), messages, ...effortParams() });
     if (resp.stop_reason === "refusal") return null;
     const toolUses = resp.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
     if (toolUses.length === 0) {

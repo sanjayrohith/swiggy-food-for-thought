@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/lib/db";
 import { getProfile } from "@/lib/state";
 import { jsonError } from "@/lib/http/stream";
+import { withSession } from "@/lib/http/with-session";
 
 const Body = z.object({
   name: z.string().min(1).max(40),
@@ -17,15 +18,15 @@ const Body = z.object({
   dataSource: z.enum(["demo", "swiggy"]).default("demo"),
 });
 
-export async function GET() {
+export const GET = withSession(async () => {
   await connection();
   return Response.json({ profile: getProfile() ?? null });
-}
+});
 
-export async function POST(req: Request) {
+export const POST = withSession(async (req: Request) => {
   const parsed = Body.safeParse(await req.json());
   if (!parsed.success) return jsonError(parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "));
   const v = { ...parsed.data, id: 1, createdAt: new Date().toISOString() };
   getDb().insert(schema.profile).values(v).onConflictDoUpdate({ target: schema.profile.id, set: v }).run();
   return Response.json({ profile: getProfile() });
-}
+});
