@@ -46,7 +46,7 @@ function OptionCard({ o, onPick, disabled, picking }: { o: MealOption; onPick: (
         <span className="flex items-center gap-1 text-[11px] text-stone-400">
           {o.healthy && <><Leaf className="size-3.5" strokeWidth={1.5} /><span>High-protein pick</span> · </>}macros estimated
         </span>
-        <Button size="sm" onClick={onPick} disabled={disabled} className="rounded-lg">
+        <Button size="sm" onClick={onPick} disabled={disabled} className="rounded-md">
           {picking ? <Loader2 className="size-3.5 animate-spin" /> : null}
           {picking ? "Building cart" : "Pick this"}
         </Button>
@@ -175,7 +175,7 @@ export default function Chat() {
               <div key={t.id} className="rounded-2xl bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">
                 <div className="flex gap-2"><CircleAlert className="mt-0.5 size-4 shrink-0" />{t.text}</div>
                 {t.canFallback && (
-                  <Button size="sm" variant="outline" onClick={fallback} className="mt-2 rounded-lg bg-white">
+                  <Button size="sm" variant="outline" onClick={fallback} className="mt-2 rounded-md bg-white">
                     <RefreshCw className="size-3.5" /> Switch to recorded data
                   </Button>
                 )}
@@ -195,8 +195,8 @@ export default function Chat() {
           <div className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200">
             Your Swiggy cart has items from <b>{switchAsk.from}</b>. Adding from <b>{switchAsk.to}</b> will empty it (one restaurant per cart).
             <div className="mt-2 flex gap-2">
-              <Button size="sm" onClick={() => pick(switchAsk.id, true)} className="rounded-lg">Replace cart</Button>
-              <Button size="sm" variant="outline" onClick={() => setSwitchAsk(null)} className="rounded-lg bg-white">Keep it</Button>
+              <Button size="sm" onClick={() => pick(switchAsk.id, true)} className="rounded-md">Replace cart</Button>
+              <Button size="sm" variant="outline" onClick={() => setSwitchAsk(null)} className="rounded-md bg-white">Keep it</Button>
             </div>
           </div>
         )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarDays, ChartNoAxesColumn, House, MessageCircle, Network, RotateCcw, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppStateProvider } from "./app-state";
@@ -60,6 +60,12 @@ function Wordmark() {
 
 function PhoneScreen({ children, path }: { children: ReactNode; path: string }) {
   const showNav = !NO_NAV.includes(path);
+  const mainRef = useRef<HTMLElement>(null);
+  // Next keeps the scroll offset when the new page is still in view, so a long chat would open /confirm
+  // halfway down. Layout effect: runs before a page's own effects, so chat can still scroll to its end.
+  useLayoutEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [path]);
   return (
     <div className="flex h-full flex-col bg-background">
       <div className="flex shrink-0 items-center justify-between px-6 pb-1 pt-3 text-[12px] font-medium text-stone-900 max-lg:hidden">
@@ -67,7 +73,7 @@ function PhoneScreen({ children, path }: { children: ReactNode; path: string }) 
         <span className="h-5 w-24 rounded-full bg-stone-900" />
         <span className="text-[11px] text-stone-500">5G</span>
       </div>
-      <main className="relative flex-1 overflow-y-auto overflow-x-hidden scrollbar-thin">{children}</main>
+      <main ref={mainRef} className="relative flex-1 overflow-y-auto overflow-x-hidden scrollbar-thin">{children}</main>
       {showNav && (
         <nav className="grid shrink-0 grid-cols-4 border-t bg-white px-2 pb-4 pt-2">
           {NAV.map((n) => {

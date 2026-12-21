@@ -42,7 +42,7 @@ export default function OrderPage() {
         </div>
         <h1 className="mt-3 text-xl font-medium text-stone-900">{recent ? "Order placed" : "Delivered"}</h1>
         <p className="mt-0.5 text-sm text-stone-500">{order.restaurantName} · ₹{Math.round(order.toPay)} cash on delivery</p>
-        <p className="mt-2 rounded-md bg-stone-100 px-3 py-1 font-mono text-xs text-stone-600">Order {order.id}{order.simulated ? " · simulated" : ""}</p>
+        <p className="mt-2 rounded-sm bg-stone-100 px-3 py-1 font-mono text-xs text-stone-600">Order {order.id}{order.simulated ? " · simulated" : ""}</p>
       </div>
 
       <section className="mt-6 rounded-2xl border bg-white p-4">

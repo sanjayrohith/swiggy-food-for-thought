@@ -114,7 +114,7 @@ export default function Onboarding() {
             {ALLERGENS.map((a) => {
               const on = f.allergies.includes(a);
               return (
-                <button key={a} onClick={() => set("allergies", on ? f.allergies.filter((x) => x !== a) : [...f.allergies, a])} className={cn("rounded-lg border px-3 py-1 text-xs capitalize transition-colors", on ? "border-red-300 bg-red-50 text-red-700" : "bg-white text-stone-600")}>
+                <button key={a} onClick={() => set("allergies", on ? f.allergies.filter((x) => x !== a) : [...f.allergies, a])} className={cn("rounded-md border px-3 py-1 text-xs capitalize transition-colors", on ? "border-red-300 bg-red-50 text-red-700" : "bg-white text-stone-600")}>
                   {a}
                 </button>
               );

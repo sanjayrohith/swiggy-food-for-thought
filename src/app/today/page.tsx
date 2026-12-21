@@ -65,7 +65,7 @@ export default function Today() {
         right={
           <div className="flex items-center gap-3 pt-1">
             <Thali meals={meals.map((m) => m.status)} size={24} />
-            <Link href="/menu" className="rounded-lg border bg-white px-3 py-1.5 text-xs text-stone-600 transition-colors hover:text-stone-900">Edit menu</Link>
+            <Link href="/menu" className="rounded-md border bg-white px-3 py-1.5 text-xs text-stone-600 transition-colors hover:text-stone-900">Edit menu</Link>
           </div>
         }
       />

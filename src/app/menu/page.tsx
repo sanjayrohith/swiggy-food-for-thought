@@ -99,10 +99,10 @@ export default function MenuPage() {
             <p className="text-sm font-medium text-stone-900">Photo or PDF of the notice board</p>
             <p className="mt-0.5 text-xs text-stone-500">Claude reads it into a day × meal grid you can edit.</p>
             <div className="mt-2 flex gap-2">
-              <Button size="sm" onClick={() => fileRef.current?.click()} disabled={busy !== null} className="rounded-lg">
+              <Button size="sm" onClick={() => fileRef.current?.click()} disabled={busy !== null} className="rounded-md">
                 <FileUp className="size-3.5" /> Upload
               </Button>
-              <Button size="sm" variant="outline" onClick={() => parse()} disabled={busy !== null} className="rounded-lg">
+              <Button size="sm" variant="outline" onClick={() => parse()} disabled={busy !== null} className="rounded-md">
                 <Sparkles className="size-3.5" /> Use sample
               </Button>
             </div>
@@ -131,7 +131,7 @@ export default function MenuPage() {
         <>
           <div className="mt-4 flex gap-1 overflow-x-auto px-5 scrollbar-thin">
             {DAYS.map((d, i) => (
-              <button key={d} onClick={() => setDay(d)} className={cn("shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors", d === day ? "bg-stone-900 text-white" : "bg-white text-stone-600 border")}>
+              <button key={d} onClick={() => setDay(d)} className={cn("shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors", d === day ? "bg-stone-900 text-white" : "bg-white text-stone-600 border")}>
                 {d}
                 {i === todayIdx() && <span className="ml-1 text-[11px] opacity-70">today</span>}
               </button>
@@ -152,7 +152,7 @@ export default function MenuPage() {
                       {dishes.map((d, i) => {
                         const n = nutrition[d];
                         return (
-                          <span key={`${d}-${i}`} className="group inline-flex items-center gap-1 rounded-lg border bg-stone-50 py-1 pl-3 pr-1 text-xs text-stone-800">
+                          <span key={`${d}-${i}`} className="group inline-flex items-center gap-1 rounded-md border bg-stone-50 py-1 pl-3 pr-1 text-xs text-stone-800">
                             {d}
                             {n && <span className={cn("tabular-nums", n.confidence === "low" ? "text-amber-600" : "text-stone-400")} title={n.confidence === "low" ? "Low-confidence estimate" : "IFCT/INDB-based estimate"}>{Math.round(n.protein)}g</span>}
                             <button onClick={() => update(meal, (ds) => ds.filter((_, j) => j !== i))} className="rounded p-0.5 text-stone-400 hover:bg-stone-200 hover:text-stone-700" aria-label={`Remove ${d}`}>
@@ -170,7 +170,7 @@ export default function MenuPage() {
                           setAdding((a) => ({ ...a, [key]: "" }));
                         }}
                       >
-                        <input value={adding[key] ?? ""} onChange={(e) => setAdding((a) => ({ ...a, [key]: e.target.value }))} placeholder="Add dish" className="w-24 rounded-lg border border-dashed bg-transparent px-2 py-1 text-xs outline-none focus:border-stone-400" />
+                        <input value={adding[key] ?? ""} onChange={(e) => setAdding((a) => ({ ...a, [key]: e.target.value }))} placeholder="Add dish" className="w-24 rounded-md border border-dashed bg-transparent px-2 py-1 text-xs outline-none focus:border-stone-400" />
                         <button type="submit" className="sr-only">add</button>
                       </form>
                     </div>

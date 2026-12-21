@@ -11,7 +11,7 @@ export function ModeBadge({ compact = false }: { compact?: boolean }) {
     <span
       title={live ? "Calls go to https://mcp.swiggy.com/food" : "In-process mock server with the same tool names and schemas"}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[11px]",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[11px]",
         live ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800",
       )}
     >
